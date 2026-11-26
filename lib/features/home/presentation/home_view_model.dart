@@ -5,28 +5,27 @@ import 'package:superhero/features/home/domain/hero.dart' as hero;
 class HomeViewModel extends ChangeNotifier {
   final GetHeroesUseCase _getHeroes;
 
-  List<hero.Hero> heroes = [];
-  bool isLoading = false;
-  String? errorMessage;
+  List<hero.Hero> _heroes = [];
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  List<hero.Hero> get heroes => _heroes;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
 
   new({required this._getHeroes});
 
   Future<void> searchHeroes(String query) async {
-
-    isLoading = true;
+    _isLoading = true;
     notifyListeners();
 
     try {
-      heroes = await _getHeroes.execute(query);
+      _heroes = await _getHeroes.execute(query);
     } catch (e) {
-      errorMessage = e.toString();
+      _errorMessage = e.toString();
     } finally {
-      isLoading = false;
+      _isLoading = false;
       notifyListeners();
     }
-
-    
   }
-
-
 }

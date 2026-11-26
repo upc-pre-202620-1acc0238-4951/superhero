@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:superhero/features/home/presentation/home_view_model.dart';
+import 'package:superhero/features/home/domain/hero.dart' as hero;
 
 class HomePage extends StatelessWidget {
-  const new({super.key, required this.viewModel});
-  final HomeViewModel viewModel;
+  const new({super.key, required this._viewModel});
+  final HomeViewModel _viewModel;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: viewModel,
+      listenable: _viewModel,
       builder: (context, child) {
+
+        List<hero.Hero> heroes = _viewModel.heroes;
+        bool isLoading = _viewModel.isLoading;
+        String? errorMessage = _viewModel.errorMessage;
         return Scaffold(
           body: Column(
             children: [
@@ -17,7 +22,7 @@ class HomePage extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: TextField(
                   onSubmitted: (query) {
-                    viewModel.searchHeroes(query);
+                    _viewModel.searchHeroes(query);
                   },
                   decoration: const InputDecoration(
                     labelText: 'Search for a superhero',
@@ -25,19 +30,18 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
               ),
-              if (viewModel.isLoading)
+              if (isLoading)
                 const CircularProgressIndicator()
-              else if (viewModel.errorMessage != null)
-                Text(viewModel.errorMessage!)
+              else if (errorMessage != null)
+                Text(errorMessage)
               else
                 Expanded(
                   child: ListView.builder(
-                    itemCount: viewModel.heroes.length,
+                    itemCount: heroes.length,
                     itemBuilder: (context, index) {
-                      final hero = viewModel.heroes[index];
+                      final hero.Hero item = heroes[index];
                       return ListTile(
-                        title: Text(hero.name),
-                        subtitle: Text('ID: ${hero.id}'),
+                        title: Text(item.name)
                       );
                     },
                   ),
