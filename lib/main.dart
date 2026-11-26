@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:superhero/core/service_locator.dart';
+import 'package:superhero/features/home/presentation/home_page.dart';
+import 'package:superhero/features/home/presentation/home_view_model.dart';
 
 void main() {
+  setupDependencies();
   runApp(const MyApp());
 }
 
@@ -10,8 +14,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-  
-      home: Text('Hello, World!')
+      debugShowCheckedModeBanner: false,
+      home: HomePage(viewModel: getIt<HomeViewModel>()),
     );
   }
 }

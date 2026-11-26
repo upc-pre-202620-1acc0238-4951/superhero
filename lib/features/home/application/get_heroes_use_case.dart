@@ -2,11 +2,11 @@ import 'package:superhero/features/home/domain/hero.dart';
 import 'package:superhero/features/home/domain/hero_repository.dart';
 
 class GetHeroesUseCase {
-  final HeroRepository _heroRepository;
+  final HeroRepository _repository;
 
-  const new(this._heroRepository);
+  const new({required this._repository});
 
   Future<List<Hero>> execute(String query) async {
-    return await _heroRepository.getHeroes(query);
+    return await _repository.getHeroes(query);
   }
 }
